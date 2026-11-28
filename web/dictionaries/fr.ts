@@ -140,6 +140,7 @@ export const fr = {
       { value: "other", label: "Autre" },
     ],
     choose: "Choisir…",
+    counter: "{n} serveurs déjà inscrits",
     consent: "J'accepte d'être contacté par email au sujet du lancement de Hopr. Je peux me désinscrire à tout moment.",
     privacyLink: "Politique de confidentialité",
     submit: "M'inscrire",
@@ -182,6 +183,11 @@ export const fr = {
     disclaimer: "Hopr n'est pas affilié à Discord Inc. Discord est une marque de Discord Inc.",
     language: "Langue",
   },
+  notFound: {
+    title: "Oups, cette page a sauté ailleurs !",
+    text: "La page que tu cherches n'existe pas ou a été déplacée.",
+    home: "Retour à l'accueil",
+  },
   legal: {
     back: "← Retour à l'accueil",
     legalTitle: "Mentions légales",
@@ -198,6 +204,7 @@ export const fr = {
       ["Finalité", "Te prévenir du lancement de Hopr et préparer l'ouverture du réseau (adapter les thèmes disponibles). Tes données ne sont jamais vendues ni partagées avec des tiers à des fins commerciales."],
       ["Base légale", "Ton consentement, que tu donnes en cochant la case du formulaire et que tu peux retirer à tout moment."],
       ["Durée de conservation", "Jusqu'au lancement du service, puis au maximum 12 mois si tu n'y donnes pas suite, ou jusqu'à ta demande de suppression."],
+      ["Mesure d'audience", "Le site utilise Vercel Analytics pour compter les visites de façon anonyme, sans cookies et sans suivi d'une personne d'un site à l'autre."],
       ["Hébergement", "Les données sont stockées chez Railway Corporation (base de données) et le site est servi par Vercel Inc."],
       ["Tes droits", "Tu peux demander l'accès, la rectification ou la suppression de tes données à tout moment en écrivant à {email}. Tu peux aussi saisir la CNIL (cnil.fr)."],
     ],

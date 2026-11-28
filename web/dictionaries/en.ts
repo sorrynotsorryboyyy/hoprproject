@@ -142,6 +142,7 @@ export const en: Dictionary = {
       { value: "other", label: "Other" },
     ],
     choose: "Choose…",
+    counter: "{n} servers already signed up",
     consent: "I agree to be contacted by email about the Hopr launch. I can unsubscribe at any time.",
     privacyLink: "Privacy policy",
     submit: "Sign me up",
@@ -184,6 +185,11 @@ export const en: Dictionary = {
     disclaimer: "Hopr is not affiliated with Discord Inc. Discord is a trademark of Discord Inc.",
     language: "Language",
   },
+  notFound: {
+    title: "Oops, this page hopped away!",
+    text: "The page you're looking for doesn't exist or has moved.",
+    home: "Back to home",
+  },
   legal: {
     back: "← Back to home",
     legalTitle: "Legal notice",
@@ -200,6 +206,7 @@ export const en: Dictionary = {
       ["Purpose", "To notify you when Hopr launches and to prepare the network (adjusting available niches). Your data is never sold or shared with third parties for marketing purposes."],
       ["Legal basis", "Your consent, given by ticking the form checkbox, which you can withdraw at any time."],
       ["Retention", "Until the service launches, then at most 12 months if you don't follow up, or until you ask for deletion."],
+      ["Audience measurement", "The site uses Vercel Analytics to count visits anonymously, without cookies and without tracking anyone across sites."],
       ["Hosting", "Data is stored with Railway Corporation (database) and the site is served by Vercel Inc."],
       ["Your rights", "You can request access to, correction or deletion of your data at any time by writing to {email}. You may also contact your data protection authority."],
     ],

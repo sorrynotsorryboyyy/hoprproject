@@ -20,7 +20,7 @@ export function Header({ dict, lang }: { dict: Dictionary; lang: Locale }) {
           <LangSwitch lang={lang} label={dict.footer.language} />
           <a
             href="#waitlist"
-            className="rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-fg transition hover:opacity-90"
+            className="btn btn-primary px-4 py-2 text-sm"
           >
             {dict.nav.cta}
           </a>

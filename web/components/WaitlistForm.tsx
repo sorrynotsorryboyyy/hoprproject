@@ -3,11 +3,12 @@
 import { useState } from "react";
 import type { Dictionary } from "@/dictionaries/fr";
 import type { Locale } from "@/lib/i18n";
+import { Mascot } from "./Mascot";
 
 type Status = "idle" | "submitting" | "success" | "invalid" | "error";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm outline-none transition focus:border-accent";
+  "mt-1.5 w-full rounded-2xl border-2 border-border bg-bg px-4 py-3 text-base font-normal outline-none transition focus:border-frog";
 
 export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale }) {
   const t = dict.waitlist;
@@ -41,8 +42,9 @@ export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale })
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-2xl border border-accent bg-accent-soft/40 p-8 text-center text-lg font-medium">
-        {t.success}
+      <div role="status" className="card rounded-3xl border-2 border-frog bg-surface p-8 text-center">
+        <Mascot pose="wave" className="hop mx-auto h-32 w-32" />
+        <p className="mt-4 font-display text-xl font-semibold">{t.success}</p>
       </div>
     );
   }
@@ -50,26 +52,26 @@ export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale })
   const optional = <span className="font-normal text-muted"> ({t.optional})</span>;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-2 sm:p-8">
-      <label className="text-sm font-medium">
+    <form onSubmit={onSubmit} className="card grid gap-5 rounded-3xl border-2 border-border bg-surface p-6 sm:grid-cols-2 sm:p-8">
+      <label className="text-sm font-bold">
         {t.email}
         <input name="email" type="email" required autoComplete="email" placeholder={t.emailPlaceholder} className={field} />
       </label>
-      <label className="text-sm font-medium">
+      <label className="text-sm font-bold">
         {t.discord}
         {optional}
         <input name="discordUser" maxLength={64} placeholder={t.discordPlaceholder} className={field} />
       </label>
-      <label className="text-sm font-medium">
+      <label className="text-sm font-bold">
         {t.serverName}
         <input name="serverName" required maxLength={100} placeholder={t.serverNamePlaceholder} className={field} />
       </label>
-      <label className="text-sm font-medium">
+      <label className="text-sm font-bold">
         {t.invite}
         {optional}
         <input name="serverInvite" type="url" maxLength={200} placeholder={t.invitePlaceholder} className={field} />
       </label>
-      <label className="text-sm font-medium">
+      <label className="text-sm font-bold">
         {t.members}
         <select name="memberRange" required defaultValue="" className={field}>
           <option value="" disabled>{t.choose}</option>
@@ -78,7 +80,7 @@ export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale })
           ))}
         </select>
       </label>
-      <label className="text-sm font-medium">
+      <label className="text-sm font-bold">
         {t.theme}
         <select name="theme" required defaultValue="" className={field}>
           <option value="" disabled>{t.choose}</option>
@@ -105,7 +107,7 @@ export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale })
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="w-full rounded-full bg-accent px-6 py-3 font-medium text-accent-fg transition hover:opacity-90 disabled:opacity-60"
+          className="btn btn-primary w-full px-6 py-3.5 text-lg disabled:opacity-60"
         >
           {status === "submitting" ? t.submitting : t.submit}
         </button>
