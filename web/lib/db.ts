@@ -1,0 +1,45 @@
+import "server-only";
+import { Pool } from "pg";
+
+const globalForDb = globalThis as unknown as { pool?: Pool; ready?: Promise<void> };
+
+function getPool() {
+  if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL is not set");
+  }
+  if (!globalForDb.pool) {
+    globalForDb.pool = new Pool({
+      connectionString: process.env.DATABASE_URL,
+      max: 3,
+      ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined,
+    });
+  }
+  return globalForDb.pool;
+}
+
+/** Returns a pool once the waitlist table exists (created on first use). */
+export async function db() {
+  const pool = getPool();
+  globalForDb.ready ??= pool
+    .query(
+      `CREATE TABLE IF NOT EXISTS waitlist (
+        id            SERIAL PRIMARY KEY,
+        email         TEXT NOT NULL,
+        discord_user  TEXT,
+        server_name   TEXT NOT NULL,
+        server_invite TEXT,
+        member_range  TEXT NOT NULL,
+        theme         TEXT NOT NULL,
+        lang          TEXT NOT NULL,
+        created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+        UNIQUE (email, server_name)
+      )`
+    )
+    .then(() => undefined)
+    .catch((err) => {
+      globalForDb.ready = undefined;
+      throw err;
+    });
+  await globalForDb.ready;
+  return pool;
+}

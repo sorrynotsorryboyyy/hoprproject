@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f7f2;
+  --surface: #ffffff;
+  --surface-2: #eeeee6;
+  --border: #dcdcd2;
+  --fg: #14140f;
+  --muted: #5d5d52;
+  --accent: #4f8a00;
+  --accent-fg: #ffffff;
+  --accent-soft: #e4f4c8;
+  --danger: #b42318;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0d0a;
+    --surface: #15170f;
+    --surface-2: #1d2016;
+    --border: #2b2f22;
+    --fg: #f1f3ea;
+    --muted: #a3a796;
+    --accent: #b6f35a;
+    --accent-fg: #10140a;
+    --accent-soft: #24301a;
+    --danger: #ff8a7a;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

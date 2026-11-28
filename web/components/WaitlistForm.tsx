@@ -1,0 +1,120 @@
+"use client";
+
+import { useState } from "react";
+import type { Dictionary } from "@/dictionaries/fr";
+import type { Locale } from "@/lib/i18n";
+
+type Status = "idle" | "submitting" | "success" | "invalid" | "error";
+
+const field =
+  "mt-1.5 w-full rounded-xl border border-border bg-bg px-3.5 py-2.5 text-sm outline-none transition focus:border-accent";
+
+export function WaitlistForm({ dict, lang }: { dict: Dictionary; lang: Locale }) {
+  const t = dict.waitlist;
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("submitting");
+    const data = new FormData(e.currentTarget);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: data.get("email"),
+          discordUser: data.get("discordUser"),
+          serverName: data.get("serverName"),
+          serverInvite: data.get("serverInvite"),
+          memberRange: data.get("memberRange"),
+          theme: data.get("theme"),
+          consent: data.get("consent") === "on",
+          website: data.get("website"),
+          lang,
+        }),
+      });
+      setStatus(res.ok ? "success" : res.status === 400 ? "invalid" : "error");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "success") {
+    return (
+      <div role="status" className="rounded-2xl border border-accent bg-accent-soft/40 p-8 text-center text-lg font-medium">
+        {t.success}
+      </div>
+    );
+  }
+
+  const optional = <span className="font-normal text-muted"> ({t.optional})</span>;
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-2 sm:p-8">
+      <label className="text-sm font-medium">
+        {t.email}
+        <input name="email" type="email" required autoComplete="email" placeholder={t.emailPlaceholder} className={field} />
+      </label>
+      <label className="text-sm font-medium">
+        {t.discord}
+        {optional}
+        <input name="discordUser" maxLength={64} placeholder={t.discordPlaceholder} className={field} />
+      </label>
+      <label className="text-sm font-medium">
+        {t.serverName}
+        <input name="serverName" required maxLength={100} placeholder={t.serverNamePlaceholder} className={field} />
+      </label>
+      <label className="text-sm font-medium">
+        {t.invite}
+        {optional}
+        <input name="serverInvite" type="url" maxLength={200} placeholder={t.invitePlaceholder} className={field} />
+      </label>
+      <label className="text-sm font-medium">
+        {t.members}
+        <select name="memberRange" required defaultValue="" className={field}>
+          <option value="" disabled>{t.choose}</option>
+          {t.membersOptions.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      </label>
+      <label className="text-sm font-medium">
+        {t.theme}
+        <select name="theme" required defaultValue="" className={field}>
+          <option value="" disabled>{t.choose}</option>
+          {t.themeOptions.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      </label>
+
+      {/* Honeypot, hidden from humans */}
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <input name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      <label className="flex items-start gap-3 text-sm text-muted sm:col-span-2">
+        <input name="consent" type="checkbox" required className="mt-0.5 h-4 w-4 accent-[var(--accent)]" />
+        <span>
+          {t.consent}{" "}
+          <a href={`/${lang}/privacy`} className="underline hover:text-fg">{t.privacyLink}</a>
+        </span>
+      </label>
+
+      <div className="sm:col-span-2">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="w-full rounded-full bg-accent px-6 py-3 font-medium text-accent-fg transition hover:opacity-90 disabled:opacity-60"
+        >
+          {status === "submitting" ? t.submitting : t.submit}
+        </button>
+        {(status === "invalid" || status === "error") && (
+          <p role="alert" className="mt-3 text-center text-sm text-danger">
+            {status === "invalid" ? t.errors.invalid : t.errors.generic}
+          </p>
+        )}
+      </div>
+    </form>
+  );
+}
